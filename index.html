@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lucilaine">
+<meta name="theme-color" content="#F8F4EA">
+<meta name="description" content="Registo do trabalho e bem-estar de Lucilaine">
+<title>Lucilaine · Registo &amp; Calma</title>
+<link rel="manifest" href='data:application/manifest+json,{"name":"Lucilaine","short_name":"Lucilaine","display":"standalone","background_color":"%23F8F4EA","theme_color":"%23F8F4EA","start_url":"."}'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#F8F4EA; --paper:#FFFDF6; --sand:#EDE4CF; --sand2:#E3D7BC;
+  --green:#1E3D2F; --green2:#3A644C; --green3:#7FA187;
+  --terra:#BC5F38; --terra-soft:#E2A583;
+  --gold:#C09A2E; --gold-soft:#E7D9A8;
+  --blue:#5E87A0; --blue-soft:#DCE9F0;
+  --ink:#2B2A23; --ink-soft:#6E695B;
+  --est:#B04A32; --aut:#8A8A3C; --mun:#C09A2E;
+  --radius:22px;
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif;
+  --shadow:0 6px 24px rgba(43,42,35,.07);
+  --shadow-lg:0 14px 40px rgba(43,42,35,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:var(--sans); background:#CFC4AC; color:var(--ink);
+  display:flex; justify-content:center;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+#app{
+  width:100%; max-width:430px; min-height:100vh; background:var(--ivory);
+  position:relative; box-shadow:0 0 70px rgba(0,0,0,.2);
+}
+.view{display:none; padding:0 18px 118px; animation:viewin .4s cubic-bezier(.22,.9,.3,1)}
+.view.active{display:block}
+@keyframes viewin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+::selection{background:var(--gold-soft)}
+button{font-family:var(--sans)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--green2); outline-offset:2px; border-radius:8px;
+}
+.lucide{stroke-width:1.8}
+
+/* ---------- NAV ---------- */
+nav#tabbar{
+  position:fixed; bottom:0; left:50%; transform:translateX(-50%);
+  width:100%; max-width:430px; z-index:50;
+  display:flex; justify-content:space-around; align-items:stretch;
+  background:rgba(248,244,234,.9); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  border-top:1px solid rgba(43,42,35,.08);
+  padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+}
+nav#tabbar button{
+  border:none; background:none; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:4px; font-size:10px; font-weight:600; letter-spacing:.04em; color:var(--ink-soft);
+  cursor:pointer; flex:1; padding:6px 0; border-radius:14px;
+  transition:color .2s, background .2s;
+}
+nav#tabbar button svg{width:21px;height:21px;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+nav#tabbar button.on{color:var(--green)}
+nav#tabbar button.on svg{transform:translateY(-2px)}
+nav#tabbar button:active svg{transform:scale(.85)}
+
+/* ---------- HERO / PAISAGEM ---------- */
+.landscape{border-radius:0 0 36px 36px; overflow:hidden; margin:0 -18px 22px; position:relative}
+.landscape>svg{display:block; width:100%; height:262px}
+.hello{
+  position:absolute; inset:0; padding:calc(30px + env(safe-area-inset-top)) 26px 0;
+  display:flex; flex-direction:column; pointer-events:none;
+}
+.hello h1{
+  font-family:var(--serif); font-weight:400; font-size:31px; letter-spacing:-.01em;
+  color:#173325; line-height:1.14;
+  animation:heroin .8s cubic-bezier(.22,.9,.3,1) both;
+}
+.hello .date{
+  margin-top:8px; font-size:12px; font-weight:600; color:#2E5A41;
+  letter-spacing:.14em; text-transform:uppercase;
+  animation:heroin .8s .1s cubic-bezier(.22,.9,.3,1) both;
+}
+.hello .chip{
+  margin-top:auto; margin-bottom:16px; align-self:flex-start; pointer-events:auto;
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(255,255,255,.78); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  padding:9px 15px; border-radius:999px; font-size:12.5px; font-weight:500; color:var(--green);
+  border:1px solid rgba(30,61,47,.14); box-shadow:0 4px 14px rgba(30,61,47,.08);
+  animation:heroin .8s .2s cubic-bezier(.22,.9,.3,1) both;
+}
+.hello .chip svg{width:15px;height:15px;color:var(--terra)}
+@keyframes heroin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- CARTÕES ---------- */
+.card{
+  background:var(--paper); border:1px solid rgba(43,42,35,.07); border-radius:var(--radius);
+  padding:20px; margin-bottom:15px; box-shadow:var(--shadow);
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.card h2{font-family:var(--serif); font-weight:500; font-size:20px; color:var(--green); margin-bottom:4px; letter-spacing:-.01em}
+.card .sub{font-size:13px; color:var(--ink-soft); margin-bottom:14px; line-height:1.5}
+
+.phrase{
+  font-family:var(--serif); font-style:italic; font-weight:400; font-size:17px; color:var(--green2);
+  border-left:3px solid var(--terra-soft); padding-left:15px; line-height:1.55; letter-spacing:.002em;
+}
+.phrase-src{margin-top:9px; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---------- HUMOR ---------- */
+.moods{display:flex; justify-content:space-between; gap:7px}
+.moods button{
+  flex:1; border:none; background:var(--ivory); border-radius:16px; padding:13px 0;
+  cursor:pointer; transition:transform .16s cubic-bezier(.34,1.56,.64,1), background .2s, border-color .2s;
+  border:1.5px solid rgba(43,42,35,.07); color:var(--ink-soft);
+}
+.moods button svg{width:25px;height:25px}
+.moods button:active{transform:scale(.86)}
+.moods button.sel{background:#FBEFE4; border-color:var(--terra-soft); color:var(--terra)}
+#moodMsg{margin-top:13px; font-size:13.5px; line-height:1.5; color:var(--green2); font-weight:500}
+
+/* ---------- CUIDADO ---------- */
+.care{
+  background:linear-gradient(155deg,#2D563E,#1E3D2F); color:#F3EDE0; border-radius:var(--radius);
+  padding:22px 20px; margin-bottom:15px; position:relative; overflow:hidden;
+  animation:viewin .5s both;
+}
+.care::before{
+  content:""; position:absolute; right:-46px; top:-46px; width:150px; height:150px;
+  border-radius:50%; background:rgba(255,255,255,.05);
+}
+.care::after{
+  content:""; position:absolute; right:14px; bottom:-60px; width:110px; height:110px;
+  border-radius:50%; background:rgba(201,162,39,.12);
+}
+.care .tag{
+  display:inline-flex; align-items:center; gap:7px;
+  font-size:10px; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+  color:#D9B88A; margin-bottom:9px;
+}
+.care .tag svg{width:13px;height:13px}
+.care h3{font-family:var(--serif); font-weight:500; font-size:19px; margin-bottom:8px}
+.care p{font-size:13.5px; line-height:1.6; color:#E4DCC9}
+
+/* ---------- BOTÕES ---------- */
+.bigbtn{
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  width:100%; border:none; border-radius:18px; padding:16px;
+  font-size:15px; font-weight:600; letter-spacing:.01em; cursor:pointer;
+  transition:transform .15s cubic-bezier(.34,1.56,.64,1), opacity .2s, box-shadow .2s; margin-top:10px;
+  box-shadow:0 6px 16px rgba(30,61,47,.14);
+}
+.bigbtn svg{width:17px;height:17px;flex:none}
+.bigbtn:active{transform:scale(.965)}
+.bigbtn.green{background:var(--green); color:#F6F1E7}
+.bigbtn.terra{background:var(--terra); color:#FFF6EC}
+.bigbtn.ghost{background:transparent; color:var(--green); border:1.5px solid var(--green); box-shadow:none}
+.bigbtn:disabled{opacity:.45}
+.smallbtn{
+  border:1.5px solid var(--green); color:var(--green); background:none; border-radius:12px;
+  padding:9px 16px; font-size:13px; font-weight:600; cursor:pointer;
+  display:inline-flex; align-items:center; gap:7px;
+}
+.smallbtn svg{width:14px;height:14px}
+
+/* ---------- TIMER ---------- */
+.timerWrap{margin-top:8px}
+.timerBar{height:9px; background:var(--sand); border-radius:99px; overflow:hidden; margin:12px 0 7px; position:relative}
+.timerBar i{
+  display:block; height:100%; border-radius:99px;
+  background:linear-gradient(90deg,var(--green2),var(--green));
+  transition:width 1s linear; position:relative; overflow:hidden;
+}
+.timerBar i::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);
+  animation:shimmer 2.2s linear infinite;
+}
+@keyframes shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.timerTxt{font-size:12.5px; font-weight:500; color:var(--ink-soft)}
+
+/* ---------- CALENDÁRIO ---------- */
+.calHead{display:flex; align-items:center; justify-content:space-between; margin:calc(22px + env(safe-area-inset-top)) 2px 14px}
+.calHead h2{font-family:var(--serif); font-weight:500; font-size:24px; color:var(--green); text-transform:capitalize; letter-spacing:-.01em}
+.calHead button{
+  border:none; background:var(--paper); width:40px; height:40px; border-radius:13px;
+  color:var(--green); cursor:pointer; box-shadow:var(--shadow);
+  display:flex; align-items:center; justify-content:center;
+  transition:transform .15s;
+}
+.calHead button svg{width:18px;height:18px}
+.calHead button:active{transform:scale(.88)}
+.calGrid{display:grid; grid-template-columns:repeat(7,1fr); gap:5px}
+.calGrid .dow{font-size:10px; font-weight:700; text-align:center; color:var(--ink-soft); letter-spacing:.08em; padding:4px 0; text-transform:uppercase}
+.calDay{
+  aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  border-radius:14px; font-size:13.5px; font-weight:500; cursor:pointer; background:var(--paper);
+  border:1px solid rgba(43,42,35,.06); position:relative;
+  transition:transform .13s cubic-bezier(.34,1.56,.64,1), background .2s;
+  animation:dayin .35s cubic-bezier(.22,.9,.3,1) both;
+}
+@keyframes dayin{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+.calDay:active{transform:scale(.88)}
+.calDay.empty{background:none; border:none; cursor:default; animation:none}
+.calDay.today{border:1.5px solid var(--terra); box-shadow:0 0 0 3px rgba(188,95,56,.12)}
+.calDay.wk{background:var(--green); color:#F6F1E7; border-color:var(--green); font-weight:600}
+.calDay.off{background:#F7E3D3; color:var(--terra); border-color:var(--terra-soft)}
+.calDay.vaca{background:var(--blue-soft); color:#3D6478; border-color:#B8CFDC}
+.calDay .dot{width:4px; height:4px; border-radius:50%; background:var(--terra); margin-top:2px}
+.calDay.wk .dot{background:#E9C9A8}
+.calDay .hd{width:5px;height:5px;border-radius:50%;position:absolute;top:5px;right:5px}
+.calDay .hd.e{background:var(--est)}
+.calDay .hd.a{background:var(--aut)}
+.calDay .hd.m{background:var(--mun)}
+
+.legend{display:flex; gap:10px 14px; margin-top:15px; font-size:11px; font-weight:500; color:var(--ink-soft); flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:3px; flex:none}
+.legend i.rd{border-radius:50%}
+
+.holList{margin-top:18px}
+.holSec{
+  font-size:10.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--ink-soft); margin:16px 2px 6px;
+}
+.holItem{
+  display:flex; gap:10px; align-items:center; padding:12px 4px;
+  border-bottom:1px solid rgba(43,42,35,.08); font-size:13.5px;
+  animation:viewin .4s both;
+}
+.holItem b{font-family:var(--serif); font-weight:500; color:var(--green); min-width:64px; font-size:14px}
+.holItem span{color:var(--ink); flex:1}
+.hc{
+  font-size:9.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+  padding:4px 9px; border-radius:99px; flex:none;
+}
+.hc.e{background:#F6E3DC; color:var(--est)}
+.hc.a{background:#EEEFD9; color:#6E6E2A}
+.hc.m{background:#F4ECD3; color:#8A6E14}
+
+/* ---------- SHEETS ---------- */
+.sheetMask{position:fixed; inset:0; background:rgba(26,24,18,.5); z-index:60; display:none; animation:fadein .25s; backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px)}
+.sheetMask.open{display:block}
+.sheet{
+  position:fixed; left:50%; transform:translateX(-50%); bottom:0; z-index:61;
+  width:100%; max-width:430px; max-height:88vh; overflow-y:auto;
+  background:var(--ivory); border-radius:30px 30px 0 0; padding:20px 20px calc(28px + env(safe-area-inset-bottom));
+  display:none; animation:slideup .34s cubic-bezier(.22,.9,.3,1);
+}
+.sheet.open{display:block}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes slideup{from{transform:translate(-50%,48px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.sheet .grab{width:40px; height:5px; border-radius:99px; background:rgba(43,42,35,.16); margin:0 auto 16px}
+.sheet h2{font-family:var(--serif); font-weight:500; font-size:22px; color:var(--green); margin-bottom:2px; letter-spacing:-.01em}
+.sheet .dsub{font-size:12.5px; color:var(--ink-soft); margin-bottom:16px}
+
+.seg{display:flex; gap:8px; margin-bottom:14px}
+.seg button{
+  flex:1; border:1.5px solid rgba(43,42,35,.13); background:var(--paper); border-radius:14px;
+  padding:11px 4px; font-size:12.5px; font-weight:600; cursor:pointer; color:var(--ink);
+  display:flex; flex-direction:column; align-items:center; gap:5px;
+  transition:transform .15s, background .2s, color .2s, border-color .2s;
+}
+.seg button svg{width:17px;height:17px}
+.seg button:active{transform:scale(.94)}
+.seg button.on{background:var(--green); color:#F6F1E7; border-color:var(--green)}
+.seg button.on.off{background:var(--terra); border-color:var(--terra)}
+.seg button.on.vac{background:var(--blue); border-color:var(--blue)}
+
+label.f{display:block; font-size:11px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-soft); margin:16px 0 7px}
+textarea,input.txt,input.tm{
+  width:100%; border:1px solid rgba(43,42,35,.15); border-radius:14px; padding:12px 14px;
+  font-size:15px; font-family:var(--sans); background:var(--paper); color:var(--ink); resize:none;
+  transition:border-color .2s, box-shadow .2s;
+}
+textarea:focus,input.txt:focus,input.tm:focus{border-color:var(--green2); box-shadow:0 0 0 3px rgba(58,100,76,.12); outline:none}
+input.tm{font-variant-numeric:tabular-nums; font-weight:600}
+.rowFlex{display:flex; gap:8px; align-items:stretch}
+.rowFlex .bigbtn{margin-top:0}
+.rowFlex .bigbtn.icon-only{flex:0 0 52px}
+
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:11px}
+.chipB{
+  background:var(--paper); border:1px solid rgba(30,61,47,.16); color:var(--green);
+  border-radius:999px; padding:8px 14px; font-size:13px; font-weight:500; cursor:pointer;
+  animation:pop .28s cubic-bezier(.34,1.56,.64,1); display:inline-flex; align-items:center; gap:7px;
+  transition:transform .15s;
+}
+.chipB:active{transform:scale(.92)}
+.chipB svg{width:13px;height:13px}
+.chipB .x{color:var(--terra); font-weight:700; display:inline-flex}
+.chipB .x svg{width:12px;height:12px}
+.doneList{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+.doneList .chipB{background:#E9F0E7}
+
+/* ---------- REGISTOS ---------- */
+.sumGrid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin:16px 0 6px}
+.sumCard{
+  background:var(--paper); border:1px solid rgba(43,42,35,.07); border-radius:18px;
+  padding:15px 8px 13px; text-align:center; box-shadow:var(--shadow);
+}
+.sumCard b{display:block; font-family:var(--serif); font-weight:500; font-size:27px; color:var(--green); line-height:1.1}
+.sumCard span{font-size:10px; font-weight:600; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.07em}
+.sumCard .sic{margin:0 auto 7px; width:30px; height:30px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:var(--ivory); color:var(--green2)}
+.sumCard .sic svg{width:15px;height:15px}
+.recItem{
+  background:var(--paper); border:1px solid rgba(43,42,35,.07); border-radius:16px;
+  padding:14px 15px; margin-bottom:9px; display:flex; gap:12px; align-items:flex-start;
+  box-shadow:var(--shadow); animation:viewin .4s both;
+}
+.recItem .badge{
+  min-width:36px; height:36px; border-radius:13px; display:flex; align-items:center; justify-content:center;
+  background:var(--ivory); color:var(--green2);
+}
+.recItem .badge svg{width:16px;height:16px}
+.recItem .badge.g{background:#E9F0E7; color:var(--green)}
+.recItem .badge.t{background:#F7E3D3; color:var(--terra)}
+.recItem .badge.v{background:var(--blue-soft); color:#3D6478}
+.recItem .body{flex:1; min-width:0}
+.recItem .t1{font-size:13.5px; font-weight:600; color:var(--ink)}
+.recItem .t1 em{font-style:normal; color:var(--ink-soft); font-weight:500}
+.recItem .t2{font-size:12px; color:var(--ink-soft); margin-top:3px; line-height:1.5}
+.recItem .mood-ic{display:inline-flex; vertical-align:-3px; margin-left:2px}
+.recItem .mood-ic svg{width:14px;height:14px}
+.emptyMsg{text-align:center; color:var(--ink-soft); font-size:14px; padding:36px 20px; font-style:italic; font-family:var(--serif); line-height:1.7}
+
+/* ---------- DIREITOS ---------- */
+.dirHero{
+  border-radius:var(--radius); overflow:hidden; margin:calc(22px + env(safe-area-inset-top)) 0 18px;
+  background:linear-gradient(150deg,#2D563E,#1E3D2F); color:#F3EDE0; padding:24px 22px; position:relative;
+}
+.dirHero::after{
+  content:""; position:absolute; right:-30px; bottom:-50px; width:150px; height:150px; border-radius:50%;
+  background:radial-gradient(circle,rgba(201,162,39,.25),transparent 70%);
+}
+.dirHero h2{font-family:var(--serif); font-weight:500; font-size:25px; margin-bottom:6px; position:relative}
+.dirHero p{font-size:13px; line-height:1.6; color:#D9D2BD; position:relative}
+.dirCard{
+  background:var(--paper); border:1px solid rgba(43,42,35,.07); border-radius:var(--radius);
+  padding:20px; margin-bottom:13px; box-shadow:var(--shadow);
+}
+.dirCard h3{
+  font-family:var(--serif); font-weight:500; font-size:17.5px; color:var(--green); margin-bottom:8px;
+  display:flex; align-items:center; gap:10px;
+}
+.dirCard h3 .hic{
+  width:34px; height:34px; border-radius:12px; background:var(--ivory); color:var(--terra);
+  display:flex; align-items:center; justify-content:center; flex:none;
+}
+.dirCard h3 .hic svg{width:16px;height:16px}
+.dirCard p{font-size:13.5px; line-height:1.65; color:#4A473D}
+.dirCard .num{font-family:var(--serif); font-weight:600; color:var(--terra); font-size:15px}
+
+/* ---------- PERFIL ---------- */
+.avatar{
+  width:80px; height:80px; border-radius:50%; margin:calc(34px + env(safe-area-inset-top)) auto 12px;
+  background:linear-gradient(140deg,var(--green2),var(--green)); color:#F6F1E7;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--serif); font-size:32px; box-shadow:0 10px 26px rgba(30,61,47,.25);
+  border:3px solid var(--paper); outline:1.5px solid var(--sand2);
+}
+.pfName{text-align:center; font-family:var(--serif); font-weight:500; font-size:25px; color:var(--green); margin-bottom:6px; letter-spacing:-.01em}
+.pfSub{text-align:center; font-size:12.5px; color:var(--ink-soft); margin-bottom:22px}
+.banner{
+  background:#FBEFE4; border:1px solid var(--terra-soft); color:#8A4A2B;
+  border-radius:15px; padding:13px 16px; font-size:13px; margin-bottom:14px; line-height:1.5;
+  display:flex; gap:10px; align-items:flex-start;
+}
+.banner svg{width:16px;height:16px; flex:none; margin-top:1px}
+.banner b{font-weight:700}
+.pfRow{display:flex; justify-content:space-between; align-items:center; padding:14px 2px; border-bottom:1px solid rgba(43,42,35,.08); font-size:14px; gap:10px}
+.pfRow:last-child{border-bottom:none}
+.pfRow .k{color:var(--ink-soft); font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; flex:none}
+.pfRow .v{color:var(--ink); text-align:right; font-weight:500; min-width:0; overflow-wrap:anywhere}
+.editGrid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.editGrid .full{grid-column:1/-1}
+
+.toast{
+  position:fixed; left:50%; transform:translateX(-50%); bottom:100px; z-index:80;
+  background:var(--green); color:#F6F1E7; padding:12px 20px; border-radius:999px;
+  font-size:13.5px; font-weight:500; display:none; animation:toastin .3s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 10px 28px rgba(0,0,0,.25); align-items:center; gap:8px;
+}
+.toast svg{width:15px;height:15px;flex:none}
+.toast.show{display:flex}
+
+h2.secTitle{
+  font-family:var(--serif); font-weight:500; font-size:22px; color:var(--green);
+  margin:26px 2px 4px; letter-spacing:-.01em;
+}
+.secSub{font-size:13px; color:var(--ink-soft); margin:0 2px 14px; line-height:1.5}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= INÍCIO ================= -->
+  <section class="view active" id="view-home">
+    <div class="landscape">
+      <svg viewBox="0 0 430 262" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#F3E7C9"/><stop offset=".65" stop-color="#EFDDB9"/><stop offset="1" stop-color="#EDD9B4"/>
+          </linearGradient>
+          <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4C7A5A"/><stop offset="1" stop-color="#3E6B4F"/>
+          </linearGradient>
+          <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2C5238"/><stop offset="1" stop-color="#1E3D2F"/>
+          </linearGradient>
+          <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#F2C98E"/><stop offset="1" stop-color="#E4B98A"/>
+          </radialGradient>
+        </defs>
+        <rect width="430" height="262" fill="url(#sky)"/>
+        <circle cx="330" cy="58" r="44" fill="#E4B98A" opacity=".2"/>
+        <circle cx="330" cy="58" r="32" fill="url(#sun)" opacity=".9"/>
+        <!-- nuvens -->
+        <g opacity=".75">
+          <animateTransform attributeName="transform" type="translate" from="-90 0" to="520 0" dur="75s" repeatCount="indefinite"/>
+          <ellipse cx="60" cy="46" rx="26" ry="9" fill="#FFFDF6"/><ellipse cx="82" cy="40" rx="18" ry="7" fill="#FFFDF6"/>
+        </g>
+        <g opacity=".55">
+          <animateTransform attributeName="transform" type="translate" from="480 0" to="-120 0" dur="105s" repeatCount="indefinite"/>
+          <ellipse cx="60" cy="88" rx="20" ry="7" fill="#FFFDF6"/><ellipse cx="78" cy="83" rx="14" ry="5.5" fill="#FFFDF6"/>
+        </g>
+        <!-- pássaros -->
+        <g>
+          <animateMotion path="M-40,70 C90,30 240,95 480,42" dur="24s" repeatCount="indefinite"/>
+          <g>
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 .5;1 1" dur=".5s" repeatCount="indefinite"/>
+            <path d="M-9,0 Q-4.5,-7 0,0 Q4.5,-7 9,0" stroke="#2A4632" stroke-width="2.1" fill="none" stroke-linecap="round"/>
+          </g>
+        </g>
+        <g opacity=".8">
+          <animateMotion path="M-60,108 C130,70 300,130 500,84" dur="31s" begin="7s" repeatCount="indefinite"/>
+          <g>
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 .55;1 1" dur=".44s" repeatCount="indefinite"/>
+            <path d="M-7,0 Q-3.5,-5.5 0,0 Q3.5,-5.5 7,0" stroke="#33553D" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          </g>
+        </g>
+        <g opacity=".6">
+          <animateMotion path="M500,52 C340,20 160,80 -50,36" dur="38s" begin="3s" repeatCount="indefinite"/>
+          <g>
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 .5;1 1" dur=".56s" repeatCount="indefinite"/>
+            <path d="M-6,0 Q-3,-4.5 0,0 Q3,-4.5 6,0" stroke="#3B5F45" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          </g>
+        </g>
+        <!-- colinas -->
+        <path d="M0,158 Q84,110 178,146 T430,128 V262 H0 Z" fill="url(#h1)" opacity=".82"/>
+        <path d="M0,196 Q112,148 236,184 T430,172 V262 H0 Z" fill="url(#h2)"/>
+        <path d="M318,192 q6,-16 14,-2 M344,196 q5,-13 12,-1" stroke="#173325" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="hello">
+        <h1 id="greet">Bom dia,<br>Lucilaine</h1>
+        <div class="date" id="todayLine"></div>
+        <div class="chip" id="workChip"><i data-lucide="calendar-check"></i><span>…</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="phrase" id="dayPhrase"></div>
+      <div class="phrase-src" id="phraseSrc">Pensamento do dia</div>
+    </div>
+
+    <div id="careZone"></div>
+
+    <div class="card">
+      <h2>Como você está hoje?</h2>
+      <div class="sub">Toque no que sente no seu coração. Isso fica só com você.</div>
+      <div class="moods" id="moodRow">
+        <button data-m="5" aria-label="Muito feliz"><i data-lucide="laugh"></i></button>
+        <button data-m="4" aria-label="Bem"><i data-lucide="smile"></i></button>
+        <button data-m="3" aria-label="Indiferente"><i data-lucide="meh"></i></button>
+        <button data-m="2" aria-label="Para baixo"><i data-lucide="frown"></i></button>
+        <button data-m="1" aria-label="Triste"><i data-lucide="heart-crack"></i></button>
+      </div>
+      <div id="moodMsg"></div>
+    </div>
+
+    <div class="card" id="shiftCard">
+      <h2>Hoje no trabalho</h2>
+      <div class="sub" id="shiftSub"></div>
+      <button class="bigbtn green" id="btnIn"><i data-lucide="log-in"></i>Cheguei ao trabalho — registrar entrada</button>
+      <div class="timerWrap" id="timerWrap" style="display:none">
+        <div class="timerBar"><i id="timerFill" style="width:0%"></i></div>
+        <div class="timerTxt" id="timerTxt"></div>
+      </div>
+      <button class="bigbtn terra" id="btnOut" style="display:none"><i data-lucide="log-out"></i>Saí do trabalho — registrar saída</button>
+    </div>
+  </section>
+
+  <!-- ================= CALENDÁRIO ================= -->
+  <section class="view" id="view-cal">
+    <div class="calHead">
+      <button id="calPrev" aria-label="Mês anterior"><i data-lucide="chevron-left"></i></button>
+      <h2 id="calTitle"></h2>
+      <button id="calNext" aria-label="Próximo mês"><i data-lucide="chevron-right"></i></button>
+    </div>
+    <div class="calGrid" id="calGrid"></div>
+    <div class="legend">
+      <span><i style="background:var(--green)"></i>Trabalhei</span>
+      <span><i style="background:#F7E3D3;border:1px solid var(--terra-soft)"></i>Folga</span>
+      <span><i style="background:var(--blue-soft);border:1px solid #B8CFDC"></i>Férias</span>
+      <span><i class="rd" style="background:var(--est)"></i>Feriado estatal</span>
+      <span><i class="rd" style="background:var(--aut)"></i>Autonómico CAT</span>
+      <span><i class="rd" style="background:var(--mun)"></i>Local Sabadell</span>
+    </div>
+    <div class="holList" id="holList"></div>
+  </section>
+
+  <!-- ================= REGISTOS ================= -->
+  <section class="view" id="view-reg">
+    <h2 class="secTitle" style="margin-top:calc(30px + env(safe-area-inset-top))">Resumo do mês</h2>
+    <div class="secSub" id="regMonth"></div>
+    <div class="sumGrid">
+      <div class="sumCard"><div class="sic"><i data-lucide="calendar-check"></i></div><b id="sDays">0</b><span>dias</span></div>
+      <div class="sumCard"><div class="sic"><i data-lucide="hourglass"></i></div><b id="sHours">0</b><span>horas</span></div>
+      <div class="sumCard"><div class="sic"><i data-lucide="flower-2"></i></div><b id="sOff">0</b><span>folgas</span></div>
+    </div>
+    <div id="recList"></div>
+
+    <h2 class="secTitle">Coisas feitas</h2>
+    <div class="secSub">Seus balões de tarefas — toque no X para apagar, ou use no dia a dia.</div>
+    <div class="doneList" id="bubbleList"></div>
+  </section>
+
+  <!-- ================= DIREITOS ================= -->
+  <section class="view" id="view-dir">
+    <div class="dirHero">
+      <h2>Meus direitos</h2>
+      <p>Trabalho doméstico em Espanha — um resumo simples e claro do Estatuto dos Trabalhadores (Estatuto dos Trabajadores), para você conhecer o que é seu por lei.</p>
+    </div>
+
+    <div class="dirCard"><h3><span class="hic"><i data-lucide="palmtree"></i></span>Férias remuneradas</h3>
+      <p><span class="num">30 dias</span> por ano trabalhado (em dias naturais), com um mínimo de <span class="num">2 semanas seguidas</span> no verão, se você e a patroa combinarem. O período é marcado por acordo entre as duas — anote as datas no calendário.</p></div>
+    <div class="dirCard"><h3><span class="hic"><i data-lucide="moon-star"></i></span>Descanso semanal</h3>
+      <p>No mínimo <span class="num">36 horas seguidas</span> de descanso por semana, que normalmente inclui o domingo inteiro. Se um dia precisar trabalhar, deve receber outro descanso equivalente.</p></div>
+    <div class="dirCard"><h3><span class="hic"><i data-lucide="flag"></i></span>Feriados não trabalhados</h3>
+      <p>Você tem direito a <span class="num">14 feriados por ano</span>: os <span class="num">estatais</span>, os da <span class="num">Catalunha</span> e os <span class="num">locais de Sabadell</span>. O calendário do app mostra cada um com a sua cor. Se trabalhar num feriado, deve ser compensado com outro dia de descanso.</p></div>
+    <div class="dirCard"><h3><span class="hic"><i data-lucide="clock-3"></i></span>Jornada e registro de horas</h3>
+      <p>Sua jornada é de <span class="num" id="dirHours">4 horas</span>, das <span class="num" id="dirStart">9h00</span> às <span class="num" id="dirEnd">13h00</span>. O registro de horas é obrigatório por lei — este aplicativo guarda o seu, com data e hora de cada entrada e saída.</p></div>
+    <div class="dirCard"><h3><span class="hic"><i data-lucide="banknote"></i></span>Salário e pagamento</h3>
+      <p>O salário deve ser pago <span class="num">mensalmente</span>, com recibo (a nómina). Guarde cada comprovante — anote no dia, no calendário, o recebimento.</p></div>
+    <div class="dirCard"><h3><span class="hic"><i data-lucide="shield-check"></i></span>Contrato e alta na Segurança Social</h3>
+      <p>Você deve estar de <span class="num">alta na Segurança Social</span> — é isso que garante acesso à saúde pública, pensão e proteção em caso de doença ou acidente. Peça para ver o contrato e guarde uma cópia.</p></div>
+    <div class="dirCard"><h3><span class="hic"><i data-lucide="heart-pulse"></i></span>Saúde e descanso diário</h3>
+      <p>Entre jornada e jornada você tem direito a <span class="num">12 horas de descanso</span> seguidas. Em caso de doença, o médico pode dar baixa (incapacidade temporária) com proteção no emprego.</p></div>
+    <div class="dirCard"><h3><span class="hic"><i data-lucide="file-text"></i></span>Carta de despedimento</h3>
+      <p>Se um dia terminar o contrato, você tem direito à <span class="num">carta de despedimento</span> e, conforme o caso, à <span class="num">indemnização</span>. Guarde sempre tudo por escrito.</p></div>
+  </section>
+
+  <!-- ================= PERFIL ================= -->
+  <section class="view" id="view-perfil">
+    <div class="avatar" id="pfAvatar">L</div>
+    <div class="pfName" id="pfName">Lucilaine</div>
+    <div class="pfSub" id="pfSub"></div>
+
+    <div class="banner" id="geoBanner" style="display:none"></div>
+
+    <h2 class="secTitle">Ajustes</h2>
+    <div class="card" style="padding:16px 18px">
+      <div class="editGrid">
+        <div class="full">
+          <label class="f" style="margin-top:2px">Seu nome</label>
+          <input class="txt" id="edName" placeholder="Seu nome">
+        </div>
+        <div>
+          <label class="f">Início do trabalho</label>
+          <input class="tm" type="time" id="edStart">
+        </div>
+        <div>
+          <label class="f">Fim do trabalho</label>
+          <input class="tm" type="time" id="edEnd">
+        </div>
+        <div class="full">
+          <label class="f">Cidade / região</label>
+          <input class="txt" id="edCity" placeholder="Cidade">
+        </div>
+      </div>
+      <button class="bigbtn green" id="btnSaveProfile"><i data-lucide="check"></i>Guardar ajustes</button>
+    </div>
+
+    <h2 class="secTitle">Ferramentas</h2>
+    <button class="bigbtn green" id="btnGeo"><i data-lucide="map-pin"></i>Guardar o local do meu trabalho</button>
+    <button class="bigbtn ghost" id="btnNotif"><i data-lucide="bell"></i>Ativar lembretes do trabalho</button>
+    <button class="bigbtn ghost" id="btnExport"><i data-lucide="download"></i>Guardar cópia dos meus dados</button>
+
+    <h2 class="secTitle">Dados</h2>
+    <div class="card" style="padding:4px 18px">
+      <div class="pfRow"><span class="k">Nome</span><span class="v" id="pfNameRow">Lucilaine</span></div>
+      <div class="pfRow"><span class="k">Contrato</span><span class="v">Trabalho doméstico</span></div>
+      <div class="pfRow"><span class="k">Horário</span><span class="v" id="pfHoursRow">9h00 – 13h00</span></div>
+      <div class="pfRow"><span class="k">Jornada</span><span class="v" id="pfDurRow">4 horas/dia</span></div>
+      <div class="pfRow"><span class="k">Cidade</span><span class="v" id="pfCityRow">Sabadell · Catalunha</span></div>
+      <div class="pfRow"><span class="k">Local guardado</span><span class="v" id="pfGeo">—</span></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2>Instalar no iPhone</h2>
+      <div class="sub">Toque no botão de compartilhar do Safari e escolha <b>“Adicionar à Tela de Início”</b>. O app abre em tela cheia e seus dados ficam guardados somente no seu aparelho.</div>
+    </div>
+  </section>
+
+  <!-- ================= SHEET DIA ================= -->
+  <div class="sheetMask" id="sheetMask"></div>
+  <div class="sheet" id="daySheet">
+    <div class="grab"></div>
+    <h2 id="dsTitle">Dia</h2>
+    <div class="dsub" id="dsSub"></div>
+
+    <div class="seg" id="dsSeg">
+      <button data-s="worked"><i data-lucide="briefcase"></i>Trabalhei</button>
+      <button data-s="off"><i data-lucide="coffee"></i>Folga</button>
+      <button data-s="vaca"><i data-lucide="palmtree"></i>Férias</button>
+    </div>
+
+    <div id="dsWork">
+      <button class="bigbtn green" id="dsBtnIn"><i data-lucide="log-in"></i>Registrar entrada</button>
+      <div class="timerWrap" id="dsTimerWrap" style="display:none">
+        <div class="timerBar"><i id="dsTimerFill" style="width:0%"></i></div>
+        <div class="timerTxt" id="dsTimerTxt"></div>
+      </div>
+      <button class="bigbtn terra" id="dsBtnOut" style="display:none"><i data-lucide="log-out"></i>Registrar saída · Como foi?</button>
+
+      <label class="f">O que fiz hoje</label>
+      <div class="rowFlex">
+        <input class="txt" id="dsDoneInput" placeholder="Ex.: limpei a cozinha, passei roupa…">
+        <button class="bigbtn green icon-only" id="dsDoneAdd" aria-label="Adicionar"><i data-lucide="plus"></i></button>
+      </div>
+      <div class="chips" id="dsDoneList"></div>
+      <div class="chips" id="dsQuick"></div>
+
+      <label class="f">Anotações do dia</label>
+      <textarea id="dsNote" rows="3" placeholder="Como foi o dia? Algo importante?"></textarea>
+      <button class="bigbtn ghost" id="dsSave"><i data-lucide="save"></i>Guardar anotação</button>
+    </div>
+  </div>
+
+  <!-- ================= SHEET SAÍDA (humor) ================= -->
+  <div class="sheetMask" id="outMask"></div>
+  <div class="sheet" id="outSheet" style="max-height:72vh">
+    <div class="grab"></div>
+    <h2 style="font-family:var(--serif);font-weight:500;font-size:22px;color:var(--green);display:flex;align-items:center;gap:9px">O dia terminou <i data-lucide="sunset" style="width:20px;height:20px;color:var(--terra)"></i></h2>
+    <div class="dsub">Você cumpriu sua jornada. Como foi?</div>
+    <div class="moods" id="outMood">
+      <button data-m="5" aria-label="Muito feliz"><i data-lucide="laugh"></i></button>
+      <button data-m="4" aria-label="Bem"><i data-lucide="smile"></i></button>
+      <button data-m="3" aria-label="Indiferente"><i data-lucide="meh"></i></button>
+      <button data-m="2" aria-label="Para baixo"><i data-lucide="frown"></i></button>
+      <button data-m="1" aria-label="Triste"><i data-lucide="heart-crack"></i></button>
+    </div>
+    <div id="outMsg" style="margin-top:13px;font-size:13.5px;line-height:1.5;color:var(--green2);font-weight:500"></div>
+    <button class="bigbtn green" id="outDone" style="display:none"><i data-lucide="check"></i>Guardar e fechar</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <nav id="tabbar">
+    <button class="on" data-v="view-home"><i data-lucide="house"></i>Início</button>
+    <button data-v="view-cal"><i data-lucide="calendar-days"></i>Calendário</button>
+    <button data-v="view-reg"><i data-lucide="list-checks"></i>Registos</button>
+    <button data-v="view-dir"><i data-lucide="scale"></i>Direitos</button>
+    <button data-v="view-perfil"><i data-lucide="user-round"></i>Perfil</button>
+  </nav>
+</div>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script>
+/* ================= ESTADO ================= */
+const KEY='lucilaine_v2';
+const PHRASES=[
+ 'Um passo de cada vez também é caminhar.',
+ 'A calma que você cultiva hoje vira força amanhã.',
+ 'Você não precisa ser perfeita, precisa ser você.',
+ 'Respire. Tudo o que você precisa já está a caminho.',
+ 'Cuidar da sua casa também é um trabalho de amor.',
+ 'Cada dia bem vivido é uma vitória silenciosa.',
+ 'Suave como a água, firme como a montanha.',
+ 'O descanso também é parte do trabalho bem feito.',
+ 'Que hoje seu coração fique leve como o vento.',
+ 'Você está evoluindo, mesmo nos dias quietos.',
+ 'A natureza não tem pressa, e mesmo assim tudo chega.',
+ 'Serenidade para aceitar, coragem para mudar.',
+ 'Seu bem-estar é a sua maior riqueza.',
+ 'Hoje é um bom dia para sorrir para si mesma.'
+];
+const REIKI=[
+ 'Coloque as mãos suavemente sobre o coração, feche os olhos e respire três vezes bem fundo. Sinta o calor das suas próprias mãos cuidando de você.',
+ 'Faça o Gassho: una as palmas das mãos em frente ao peito, dedos apontando para cima. Fique um minuto em silêncio, agradecendo pela energia do universo.',
+ 'Visualize uma luz branca e dourada descendo sobre a sua cabeça, limpando cada pensamento pesado. Deixe a luz escorrer pelo corpo inteiro.',
+ 'Passe as mãos perto do corpo, do alto da cabeça até os pés, como se estivesse lavando a energia do dia. Termine sacudindo as mãos em direção ao chão.',
+ 'Respire contando até 4 ao inspirar e até 6 ao soltar. Repita cinco vezes — isso acalma o corpo e a mente como uma sessão de Reiki.',
+ 'Beba um copo de água devagar, agradecendo pela vida. A água conduz energia e limpa o que ficou pesado.'
+];
+const NATURE=[
+ 'Passe perto de uma árvore e a abrace. Fique ali por um minuto. Árvores absorvem o que pesa em nós.',
+ 'Tire um tempo para sentar e tomar um sol, mesmo que sejam cinco minutos na janela ou na rua.',
+ 'Sinta o chão com os pés descalços por alguns instantes. A terra recarrega as nossas energias.',
+ 'Observe o céu por um minuto e encontre uma nuvem com formato bonito. Deixe a mente descansar nela.',
+ 'Abra a janela e respire o ar de fora três vezes, como quem bebe água fresca.'
+];
+const MOOD_GOOD='Que bom sentir isso! Guarde esse sentimento no coração de hoje.';
+const MOOD_MEH='Tudo bem não estar cem por cento. Vá no seu ritmo — você está fazendo o seu melhor.';
+const MOOD_ICON={5:'laugh',4:'smile',3:'meh',2:'frown',1:'heart-crack'};
+
+/* ---------- FERIADOS com tipo: e=estatal, a=autonómico (CAT), m=municipal (Sabadell) ---------- */
+const HOLIDAYS_FIX={
+ '01-01':{n:'Ano Novo',t:'e'},
+ '01-06':{n:'Dia de Reis (Epifania)',t:'e'},
+ '05-01':{n:'Dia do Trabalhador',t:'e'},
+ '05-10':{n:'Aplec de la Salut',t:'m'},
+ '06-24':{n:'Noite de São João',t:'a'},
+ '08-15':{n:'Assunção de Maria',t:'e'},
+ '09-11':{n:'Diada Nacional da Catalunha',t:'a'},
+ '10-12':{n:'Fiesta Nacional de Espanha',t:'e'},
+ '11-01':{n:'Todos os Santos',t:'e'},
+ '12-06':{n:'Dia da Constituição',t:'e'},
+ '12-08':{n:'Imaculada Conceição',t:'e'},
+ '12-25':{n:'Natal',t:'e'},
+ '12-26':{n:'São Estêvão',t:'a'}
+};
+const HOL_TYPE={e:'Estatal',a:'Autonómico CAT',m:'Local Sabadell'};
+
+/* Páscoa calculada para qualquer ano (Good Friday + Easter Monday) */
+function easterDates(y){
+  const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,
+  f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),
+  h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,
+  l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),
+  mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;
+  const em=new Date(y,mo-1,da),gf=new Date(y,mo-1,da-2);
+  const p=n=>String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
+  return {[p(gf)]:{n:'Sexta-feira Santa',t:'e'},[p(em)]:{n:'Segunda-feira de Páscoa',t:'a'}};
+}
+function holidaysOf(y){return Object.assign({},HOLIDAYS_FIX,easterDates(y))}
+
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+let S=Object.assign({
+  records:{},bubbles:['Limpeza geral','Cozinha','Roupas passadas','Banheiro','Compras'],
+  mood:{},geo:null,notifLast:'',
+  settings:{name:'Lucilaine',start:'09:00',end:'13:00',city:'Sabadell · Catalunha'}
+},load());
+S.settings=Object.assign({name:'Lucilaine',start:'09:00',end:'13:00',city:'Sabadell · Catalunha'},S.settings||{});
+S.bubbles=S.bubbles&&S.bubbles.length?S.bubbles:['Limpeza geral','Cozinha','Roupas passadas','Banheiro','Compras'];
+
+const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const DIAS=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+const DOWS=['D','S','T','Q','Q','S','S'];
+
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dkeyStr=(y,m,dd)=>y+'-'+String(m+1).padStart(2,'0')+'-'+String(dd).padStart(2,'0');
+const rec=k=>S.records[k];
+const pad2=n=>String(n).padStart(2,'0');
+const hm=s=>{const[a,b]=s.split(':');return +a+'h'+pad2(+b)};
+const shiftMin=()=>{const[a,b]=S.settings.start.split(':').map(Number),[c,d]=S.settings.end.split(':').map(Number);return (c*60+d)-(a*60+b)};
+const shiftLabel=()=>{const m=shiftMin();return Math.floor(m/60)+'h'+pad2(m%60)};
+const isHoliday=d=>holidaysOf(d.getFullYear())[pad2(d.getMonth()+1)+'-'+pad2(d.getDate())];
+const isWorkday=d=>d.getDay()!==0&&d.getDay()!==6&&!isHoliday(d);
+const isDomingo=d=>d.getDay()===0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function icons(){if(window.lucide)lucide.createIcons()}
+function toast(msg,ic){
+  const t=document.getElementById('toast');
+  t.innerHTML='<i data-lucide="'+(ic||'check')+'"></i><span>'+esc(msg)+'</span>';
+  t.classList.add('show');icons();
+  clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2400);
+}
+
+/* ================= NAVEGAÇÃO ================= */
+document.querySelectorAll('#tabbar button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tabbar button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById(b.dataset.v).classList.add('active');
+  window.scrollTo(0,0);
+  if(b.dataset.v==='view-reg')renderRegistos();
+  if(b.dataset.v==='view-perfil')renderPerfil();
+  icons();
+});
+
+/* ================= INÍCIO ================= */
+function renderHome(){
+  const now=new Date(),h=now.getHours();
+  document.getElementById('greet').innerHTML=(h<12?'Bom dia':h<19?'Boa tarde':'Boa noite')+',<br>'+esc(S.settings.name);
+  document.getElementById('todayLine').textContent=DIAS[now.getDay()]+' · '+now.getDate()+' de '+MESES[now.getMonth()]+' de '+now.getFullYear();
+
+  const hol=isHoliday(now),chip=document.getElementById('workChip');
+  if(hol)chip.innerHTML='<i data-lucide="flag"></i><span>Hoje é '+esc(hol.n)+' ('+HOL_TYPE[hol.t]+') — dia de descanso</span>';
+  else if(isDomingo(now))chip.innerHTML='<i data-lucide="flower-2"></i><span>Domingo · descanso semanal</span>';
+  else chip.innerHTML='<i data-lucide="briefcase"></i><span>Hoje trabalha das '+hm(S.settings.start)+' às '+hm(S.settings.end)+'</span>';
+
+  document.getElementById('dayPhrase').textContent='“'+PHRASES[(now.getDate()+now.getMonth()*7)%PHRASES.length]+'”';
+
+  const k=dkey(now), m=S.mood[k];
+  document.querySelectorAll('#moodRow button').forEach(b=>b.classList.toggle('sel',+b.dataset.m===m));
+  document.getElementById('moodMsg').textContent=m?(m>=3?MOOD_GOOD:MOOD_MEH):'';
+
+  const cz=document.getElementById('careZone');cz.innerHTML='';
+  if(m&&m<=2){
+    const useReiki=(now.getDate()%2===0);
+    const list=useReiki?REIKI:NATURE, pick=list[now.getDate()%list.length];
+    cz.innerHTML='<div class="care"><div class="tag"><i data-lucide="'+(useReiki?'hand':'leaf')+'"></i>'+(useReiki?'Reiki para você':'Um abraço da natureza')+'</div><h3>'+(useReiki?'Cuide da sua energia':'Um presente do mundo verde')+'</h3><p>'+pick+'</p></div>';
+  }
+
+  document.getElementById('shiftSub').textContent='Entrada às '+hm(S.settings.start)+' · Saída às '+hm(S.settings.end)+' · Jornada de '+shiftLabel();
+  const r=rec(k);
+  const inEl=document.getElementById('btnIn'), outEl=document.getElementById('btnOut'),
+        tw=document.getElementById('timerWrap');
+  const worked=r&&r.status==='worked';
+  inEl.style.display=(worked||isDomingo(now)||hol)?'none':'flex';
+  outEl.style.display=(r&&r.in&&!r.out)?'flex':'none';
+  tw.style.display=(r&&r.in&&!r.out)?'block':'none';
+  icons();
+}
+
+document.querySelectorAll('#moodRow button').forEach(b=>b.onclick=()=>{
+  const k=dkey(new Date());
+  S.mood[k]=+b.dataset.m;save();renderHome();
+  toast(+b.dataset.m>=3?'Que alegria! Dia abençoado':'Respire fundo, estou com você','leaf');
+});
+
+/* ================= CHECK-IN / CHECK-OUT ================= */
+function doCheckIn(){
+  const k=dkey(new Date());
+  S.records[k]=S.records[k]||{};
+  S.records[k].status='worked';
+  S.records[k].in=new Date().toTimeString().slice(0,5);
+  S.records[k].done=S.records[k].done||[];
+  save();renderHome();startTimer();
+  toast('Entrada registrada às '+S.records[k].in,'log-in');geofence();
+}
+document.getElementById('btnIn').onclick=()=>{
+  if(S.geo&&navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{
+    if(distM(p.coords,S.geo)>150&&!confirm('Você parece estar longe do trabalho ('+Math.round(distM(p.coords,S.geo))+' m). Registrar mesmo assim?'))return;
+    doCheckIn();
+  },()=>doCheckIn(),{timeout:5000});}
+  else doCheckIn();
+};
+
+document.getElementById('btnOut').onclick=()=>{
+  const k=dkey(new Date());
+  S.records[k].out=new Date().toTimeString().slice(0,5);
+  save();renderHome();openOutSheet();
+};
+
+let tick;
+function startTimer(){
+  clearInterval(tick);
+  const upd=()=>{
+    const r=rec(dkey(new Date()));
+    if(!r||!r.in)return;
+    const[inH,inM]=r.in.split(':').map(Number);
+    const start=new Date();start.setHours(inH,inM,0,0);
+    const end=new Date();const[eH,eM]=S.settings.end.split(':').map(Number);end.setHours(eH,eM,0,0);
+    const now=Date.now();
+    const pct=Math.min(100,Math.max(0,(now-start.getTime())/(end-start.getTime())*100));
+    const leftMin=Math.max(0,Math.round((end.getTime()-now)/60000));
+    const txt=leftMin>0?'Faltam '+Math.floor(leftMin/60)+'h'+pad2(leftMin%60)+' para as '+hm(S.settings.end)+' · jornada de '+shiftLabel():'Jornada completa';
+    [['timerFill','timerTxt'],['dsTimerFill','dsTimerTxt']].forEach(([f,t])=>{
+      const fe=document.getElementById(f),te=document.getElementById(t);
+      if(fe){fe.style.width=pct+'%';te.textContent=txt;}
+    });
+  };
+  upd();tick=setInterval(upd,30000);
+}
+
+/* ================= SAÍDA / HUMOR ================= */
+let outSel=null;
+function openOutSheet(){
+  outSel=null;
+  document.querySelectorAll('#outMood button').forEach(b=>b.classList.remove('sel'));
+  document.getElementById('outMsg').textContent='Toque em como você se sente depois deste dia.';
+  document.getElementById('outDone').style.display='none';
+  document.getElementById('outMask').classList.add('open');
+  document.getElementById('outSheet').classList.add('open');
+  icons();
+}
+document.querySelectorAll('#outMood button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#outMood button').forEach(x=>x.classList.remove('sel'));
+  b.classList.add('sel');outSel=+b.dataset.m;
+  const msg=outSel>=4?'Que lindo dia! Você está leve — leve essa energia para a sua tarde.'
+    :outSel===3?'Um dia normal, e está tudo bem. Nem todo dia precisa ser especial.'
+    :'Dias assim acontecem. Coloque as mãos no coração e respire — amanhã é um novo começo.';
+  document.getElementById('outMsg').textContent=msg;
+  document.getElementById('outDone').style.display='flex';icons();
+});
+document.getElementById('outDone').onclick=()=>{
+  const k=dkey(new Date());
+  S.records[k].moodOut=outSel;save();
+  document.getElementById('outMask').classList.remove('open');
+  document.getElementById('outSheet').classList.remove('open');
+  toast('Dia guardado com carinho','heart');
+};
+document.getElementById('outMask').onclick=()=>{
+  document.getElementById('outMask').classList.remove('open');
+  document.getElementById('outSheet').classList.remove('open');
+};
+
+/* ================= GEOCERCA ================= */
+function distM(a,b){const R=6371000,t=Math.PI/180;
+  const dLa=(b.lat-a.latitude)*t,dLo=(b.lng-a.longitude)*t;
+  const hh=Math.sin(dLa/2)**2+Math.cos(a.latitude*t)*Math.cos(b.lat*t)*Math.sin(dLo/2)**2;
+  return 2*R*Math.asin(Math.sqrt(hh));}
+function geofence(){
+  const b=document.getElementById('geoBanner');
+  if(!S.geo||!navigator.geolocation){b.style.display='none';return;}
+  navigator.geolocation.getCurrentPosition(p=>{
+    const d=distM(p.coords,S.geo), k=dkey(new Date());
+    const r=rec(k);
+    if(d<120&&isWorkday(new Date())&&(!r||!r.in)){
+      b.style.display='flex';
+      b.innerHTML='<i data-lucide="map-pin"></i><span>Você está perto do trabalho ('+Math.round(d)+' m). Já registra a entrada? <b>Toque em “Cheguei ao trabalho”</b> na tela inicial.</span>';
+    }else b.style.display='none';
+    icons();
+  },()=>{},{timeout:6000});
+}
+document.getElementById('btnGeo').onclick=()=>{
+  if(!navigator.geolocation)return toast('Geolocalização não disponível neste aparelho','map-pin-off');
+  navigator.geolocation.getCurrentPosition(p=>{
+    S.geo={lat:p.coords.latitude,lng:p.coords.longitude};save();
+    document.getElementById('pfGeo').textContent=p.coords.latitude.toFixed(5)+', '+p.coords.longitude.toFixed(5);
+    toast('Local do trabalho guardado','map-pin');geofence();
+  },()=>toast('Não foi possível obter a localização','map-pin-off'),{timeout:8000});
+};
+
+/* ================= NOTIFICAÇÕES ================= */
+document.getElementById('btnNotif').onclick=async()=>{
+  if(!('Notification'in window))return toast('Notificações não suportadas aqui','bell-off');
+  const p=await Notification.requestPermission();
+  if(p==='granted'){toast('Lembretes ativados','bell');checkNotif(true);}
+  else toast('Permissão negada — ative nas Ajustes do iPhone','bell-off');
+};
+function checkNotif(manual){
+  if(!('Notification'in window)||Notification.permission!=='granted')return;
+  const now=new Date(),k=dkey(now);
+  if(S.notifLast===k)return;
+  if(isWorkday(now)&&now.getHours()===8&&now.getMinutes()>=30){
+    S.notifLast=k;save();
+    new Notification('Bom dia, '+S.settings.name,{body:'Hoje você trabalha das '+hm(S.settings.start)+' às '+hm(S.settings.end)+'. Um ótimo dia para você!'});
+  }
+  if(manual)new Notification('Lembretes prontos',{body:'Todos os dias úteis, às 8h30, aviso sobre o seu horário de trabalho.'});
+}
+setInterval(checkNotif,60000);
+
+/* ================= CALENDÁRIO ================= */
+const now0=new Date();
+let calY=now0.getFullYear(), calM=now0.getMonth();
+const todayK=dkey(now0);
+
+function renderCal(){
+  document.getElementById('calTitle').textContent=MESES[calM]+' · '+calY;
+  const g=document.getElementById('calGrid');
+  let html=DOWS.map(d=>'<div class="dow">'+d+'</div>').join('');
+  const first=new Date(calY,calM,1).getDay(), days=new Date(calY,calM+1,0).getDate();
+  let i=0;
+  for(;i<first;i++)html+='<div class="calDay empty"></div>';
+  const HOL=holidaysOf(calY);
+  for(let d=1;d<=days;d++){
+    const k=dkeyStr(calY,calM,d);
+    const r=rec(k), hol=HOL[pad2(calM+1)+'-'+pad2(d)];
+    let cls='calDay', inner='';
+    if(r){
+      if(r.status==='worked')cls+=' wk';
+      if(r.status==='off')cls+=' off';
+      if(r.status==='vaca')cls+=' vaca';
+      if(r.note||(r.done&&r.done.length))inner+='<span class="dot"></span>';
+    }
+    if(hol)inner+='<span class="hd '+hol.t+'"></span>';
+    if(k===todayK)cls+=' today';
+    html+='<div class="'+cls+'" data-k="'+k+'" style="animation-delay:'+((i%7)*30+Math.floor(i/7)*20)+'ms">'+d+inner+'</div>';
+    i++;
+  }
+  g.innerHTML=html;
+  g.querySelectorAll('.calDay[data-k]').forEach(el=>el.onclick=()=>openDay(el.dataset.k));
+
+  const hl=document.getElementById('holList');
+  const list=Object.keys(HOL).filter(h=>+h.slice(0,2)===calM+1)
+    .map(h=>({d:+h.slice(3),n:HOL[h].n,t:HOL[h].t}))
+    .sort((a,b)=>a.d-b.d);
+  if(!list.length){hl.innerHTML='<div class="emptyMsg">Sem feriados neste mês.</div>';}
+  else{
+    const groups={e:[],a:[],m:[]};
+    list.forEach(x=>groups[x.t].push(x));
+    hl.innerHTML=['e','a','m'].map(t=>groups[t].length?
+      '<div class="holSec">'+HOL_TYPE[t]+'</div>'+
+      groups[t].map(x=>'<div class="holItem"><b>'+pad2(x.d)+' '+MESES[calM].slice(0,3)+'</b><span>'+esc(x.n)+'</span><span class="hc '+t+'">'+HOL_TYPE[t]+'</span></div>').join('')
+      :'').join('');
+  }
+}
+document.getElementById('calPrev').onclick=()=>{calM--;if(calM<0){calM=11;calY--;}renderCal()};
+document.getElementById('calNext').onclick=()=>{calM++;if(calM>11){calM=0;calY++;}renderCal()};
+
+/* ================= SHEET DO DIA ================= */
+let curK=null;
+function openDay(k){
+  curK=k;
+  const d=new Date(k+'T12:00:00');
+  const r=rec(k), hol=isHoliday(d);
+  document.getElementById('dsTitle').textContent=DIAS[d.getDay()]+', '+d.getDate()+' de '+MESES[d.getMonth()];
+  document.getElementById('dsSub').textContent=hol?'Feriado: '+hol.n+' · '+HOL_TYPE[hol.t]:isDomingo(d)?'Domingo · descanso semanal':'Jornada: '+hm(S.settings.start)+' – '+hm(S.settings.end)+' ('+shiftLabel()+')';
+  document.querySelectorAll('#dsSeg button').forEach(b=>{
+    const on=!!r&&r.status===b.dataset.s;
+    b.classList.toggle('on',on);
+    b.classList.toggle('off',on&&b.dataset.s==='off');
+    b.classList.toggle('vac',on&&b.dataset.s==='vaca');
+  });
+  document.getElementById('dsWork').style.display=(r&&r.status==='worked')?'block':'none';
+  document.getElementById('dsBtnIn').style.display=(r&&r.in)?'none':'flex';
+  document.getElementById('dsTimerWrap').style.display=(r&&r.in&&!r.out)?'block':'none';
+  document.getElementById('dsBtnOut').style.display=(r&&r.in&&!r.out)?'flex':'none';
+  document.getElementById('dsNote').value=(r&&r.note)||'';
+  renderDayDone(r);
+  document.getElementById('sheetMask').classList.add('open');
+  document.getElementById('daySheet').classList.add('open');
+  icons();
+}
+document.getElementById('sheetMask').onclick=closeDay;
+function closeDay(){
+  document.getElementById('sheetMask').classList.remove('open');
+  document.getElementById('daySheet').classList.remove('open');
+  renderCal();renderHome();
+}
+
+document.querySelectorAll('#dsSeg button').forEach(b=>b.onclick=()=>{
+  S.records[curK]=S.records[curK]||{};
+  S.records[curK].status=b.dataset.s;
+  if(b.dataset.s!=='worked'){delete S.records[curK].in;delete S.records[curK].out;}
+  save();openDay(curK);
+  if(b.dataset.s==='off')toast('Folga registrada','coffee');
+  if(b.dataset.s==='vaca')toast('Férias registradas','palmtree');
+});
+document.getElementById('dsBtnIn').onclick=()=>{
+  S.records[curK].in=new Date().toTimeString().slice(0,5);
+  save();openDay(curK);startTimer();toast('Entrada às '+S.records[curK].in,'log-in');
+};
+document.getElementById('dsBtnOut').onclick=()=>{
+  S.records[curK].out=new Date().toTimeString().slice(0,5);
+  save();closeDay();openOutSheet();
+};
+document.getElementById('dsSave').onclick=()=>{
+  S.records[curK].note=document.getElementById('dsNote').value;save();
+  toast('Anotação guardada','save');renderCal();
+};
+
+function renderDayDone(r){
+  const dl=document.getElementById('dsDoneList'), qk=document.getElementById('dsQuick');
+  dl.innerHTML=(r&&r.done||[]).map((t,i)=>'<span class="chipB">'+esc(t)+'<span class="x" data-i="'+i+'"><i data-lucide="x"></i></span></span>').join('');
+  dl.querySelectorAll('.x').forEach(x=>x.onclick=()=>{S.records[curK].done.splice(+x.dataset.i,1);save();openDay(curK);});
+  qk.innerHTML=S.bubbles.filter(b=>!(r&&r.done||[]).includes(b))
+    .map(b=>'<span class="chipB" data-b="'+esc(b)+'" style="opacity:.8;border-style:dashed"><i data-lucide="plus"></i>'+esc(b)+'</span>').join('');
+  qk.querySelectorAll('.chipB').forEach(c=>c.onclick=()=>addDone(c.dataset.b));
+  icons();
+}
+document.getElementById('dsDoneAdd').onclick=()=>{
+  const v=document.getElementById('dsDoneInput').value.trim();
+  if(!v)return;addDone(v);document.getElementById('dsDoneInput').value='';
+};
+document.getElementById('dsDoneInput').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('dsDoneAdd').click()});
+function addDone(t){
+  S.records[curK]=S.records[curK]||{};S.records[curK].status='worked';
+  S.records[curK].done=S.records[curK].done||[];
+  S.records[curK].done.push(t);
+  if(!S.bubbles.includes(t))S.bubbles.push(t);
+  save();openDay(curK);renderRegistos();
+}
+
+/* ================= REGISTOS ================= */
+function renderRegistos(){
+  const now=new Date();
+  document.getElementById('regMonth').textContent=MESES[now.getMonth()]+' de '+now.getFullYear();
+  let days=0,offs=0,vacs=0,list=[];
+  Object.keys(S.records).sort().forEach(k=>{
+    const r=S.records[k], d=new Date(k+'T12:00:00');
+    if(d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()){
+      if(r.status==='worked')days++;
+      if(r.status==='off')offs++;
+      if(r.status==='vaca')vacs++;
+      if(r.status==='worked'||r.status==='off'||r.status==='vaca'||r.note)list.push({k,r,d});
+    }
+  });
+  document.getElementById('sDays').textContent=days;
+  document.getElementById('sHours').textContent=days?Math.round(days*shiftMin()/60):0;
+  document.getElementById('sOff').textContent=offs+vacs?offs+'+'+vacs:offs;
+  document.querySelector('#sOff').nextElementSibling.textContent=vacs?'folgas+férias':'folgas';
+  const rl=document.getElementById('recList');
+  rl.innerHTML=list.length?list.reverse().map(({r,d})=>{
+    const st=r.status==='worked'?'Trabalhou':r.status==='off'?'Folga':'Férias';
+    const done=(r.done||[]).map(t=>'<span class="chipB" style="padding:4px 10px;font-size:12px">'+esc(t)+'</span>').join(' ');
+    const badge=r.status==='worked'?'g':r.status==='vaca'?'v':'t';
+    const bicon=r.status==='worked'?'check':r.status==='vaca'?'palmtree':'coffee';
+    return '<div class="recItem"><div class="badge '+badge+'"><i data-lucide="'+bicon+'"></i></div><div class="body">'+
+      '<div class="t1"><b>'+d.getDate()+' '+MESES[d.getMonth()].slice(0,3)+'</b> — '+st+
+      (r.in?' <em>· entrada '+r.in+'</em>':'')+(r.out?' <em>· saída '+r.out+'</em>':'')+
+      (r.moodOut?' <span class="mood-ic"><i data-lucide="'+MOOD_ICON[r.moodOut]+'"></i></span>':'')+'</div>'+
+      (done?'<div class="t2" style="margin-top:6px">'+done+'</div>':'')+
+      (r.note?'<div class="t2" style="margin-top:5px;font-style:italic">“'+esc(r.note)+'”</div>':'')+
+      '</div></div>';
+  }).join(''):'<div class="emptyMsg">Nenhum registo neste mês ainda.<br>Toque num dia no calendário para começar.</div>';
+
+  const bl=document.getElementById('bubbleList');
+  bl.innerHTML=S.bubbles.length?S.bubbles.map((b,i)=>'<span class="chipB" data-b="'+esc(b)+'" data-i="'+i+'">'+esc(b)+'<span class="x"><i data-lucide="x"></i></span></span>').join('')
+    :'<div class="emptyMsg">Suas “coisas feitas” aparecerão aqui como balões.</div>';
+  bl.querySelectorAll('.chipB').forEach(c=>c.onclick=e=>{
+    if(e.target.closest('.x')){
+      if(confirm('Apagar o balão “'+c.dataset.b+'”?')){S.bubbles.splice(+c.dataset.i,1);save();renderRegistos();}
+    }
+  });
+  icons();
+}
+
+/* ================= EXPORT ================= */
+document.getElementById('btnExport').onclick=()=>{
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='registo-'+S.settings.name.toLowerCase().replace(/\s+/g,'-')+'-'+todayK+'.json';
+  a.click();toast('Cópia dos dados guardada','download');
+};
+
+/* ================= PERFIL (edição) ================= */
+function renderPerfil(){
+  const st=S.settings;
+  document.getElementById('pfAvatar').textContent=(st.name||'L').trim().charAt(0).toUpperCase()||'L';
+  document.getElementById('pfName').textContent=st.name;
+  document.getElementById('pfSub').textContent=st.city+' · '+shiftLabel()+' por dia';
+  document.getElementById('pfNameRow').textContent=st.name;
+  document.getElementById('pfHoursRow').textContent=hm(st.start)+' – '+hm(st.end);
+  document.getElementById('pfDurRow').textContent=shiftLabel()+'/dia';
+  document.getElementById('pfCityRow').textContent=st.city;
+  document.getElementById('edName').value=st.name;
+  document.getElementById('edStart').value=st.start;
+  document.getElementById('edEnd').value=st.end;
+  document.getElementById('edCity').value=st.city;
+  if(S.geo)document.getElementById('pfGeo').textContent=S.geo.lat.toFixed(5)+', '+S.geo.lng.toFixed(5);
+  // Direitos dinâmico
+  document.getElementById('dirHours').textContent=shiftLabel();
+  document.getElementById('dirStart').textContent=hm(st.start);
+  document.getElementById('dirEnd').textContent=hm(st.end);
+}
+document.getElementById('btnSaveProfile').onclick=()=>{
+  const name=document.getElementById('edName').value.trim()||'Lucilaine';
+  let start=document.getElementById('edStart').value||'09:00';
+  let end=document.getElementById('edEnd').value||'13:00';
+  if(start>=end){toast('O fim deve ser depois do início','alert-triangle');return;}
+  S.settings.name=name;
+  S.settings.start=start;
+  S.settings.end=end;
+  S.settings.city=document.getElementById('edCity').value.trim()||'Sabadell · Catalunha';
+  save();renderPerfil();renderHome();renderRegistos();
+  toast('Ajustes guardados','check');
+};
+
+/* ================= ARRANQUE ================= */
+renderHome();renderCal();renderRegistos();renderPerfil();startTimer();geofence();
+setTimeout(geofence,15000);
+icons();
+</script>
+</body>
+</html>
